@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-23
+
+- Bump to `fugit 0.6`
+
 ## [v0.2.0] - 2026-05-11
 
 - Bump to `fugit 0.4`
