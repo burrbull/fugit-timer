@@ -1,5 +1,15 @@
 #![no_std]
 
+/// Cases of successful timer stopping
+pub enum CancelOk {
+    // Сancellation is successful
+    Done,
+    // Timer already cancelled
+    AlreadyCancelled,
+    // Run time is expired
+    Expired,
+}
+
 /// Reexport `fugit`
 pub use fugit::*;
 
@@ -9,7 +19,7 @@ pub trait Timer<const TIMER_HZ: u64> {
     type Error: core::fmt::Debug;
 
     /// Return current time `Instant`
-    fn now(&mut self) -> TimerInstantU32<TIMER_HZ>;
+    fn now(&mut self) -> WrappingTimerInstantU32<TIMER_HZ>;
 
     /// Start timer with a `duration`
     fn start(&mut self, duration: TimerDurationU32<TIMER_HZ>) -> Result<(), Self::Error>;
@@ -17,7 +27,7 @@ pub trait Timer<const TIMER_HZ: u64> {
     /// Tries to stop this timer.
     /// An error will be returned if the timer has already been canceled or was never started.
     /// An error is also returned if the timer is not `Periodic` and has already expired.
-    fn cancel(&mut self) -> Result<(), Self::Error>;
+    fn cancel(&mut self) -> Result<CancelOk, Self::Error>;
 
     /// Wait until timer `duration` has expired.
     /// Must return `nb::Error::WouldBlock` if timer `duration` is not yet over.
